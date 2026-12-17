@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>装修交付验收台 · 阶段闸门、报价复算、变更与试压判定</title>
+<meta name="description" content="用一套虚构住宅走完装修从需求到交接的六个阶段：业主可核对与需专业判断分开，上一阶段不过下一阶段锁住，报价逐行复算，变更累计对照上限，水压试验记录按条文判定。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="wall">
+<a class="skip" href="#tool">跳到验收台</a>
+<header class="top">
+  <div class="top-in">
+    <div class="title-tile">
+      <div class="code">样板墙 No.25 · RENOVATION HANDOVER</div>
+      <h1>装修交付验收台</h1>
+      <p class="lead">把装修拆成六个阶段，每一块砖都得先验过再贴下一块：业主自己能核对的事项和要请专业人员判断的事项分开写，付款跟着验收走。</p>
+    </div>
+    <div class="swatch" aria-hidden="true"><span class="t1">釉白</span><span class="t2">赤陶</span><span class="t3">鼠尾草</span><span class="t4">墨</span></div>
+  </div>
+  <nav class="toc" aria-label="目录"><a href="#tool">验收台</a><a href="#s01">01 方案</a><a href="#s02">02 AI 思维</a><a href="#s03">03 仓库</a><a href="#s04">04 第一性</a><a href="#s06">06 放大</a><a href="#s07">07 风险</a><a href="#s08">08 模型</a><a href="#s09">09 去 AI 味</a><a href="#verify">10 验证</a></nav>
+</header>
+<main>
+<section class="honest" aria-labelledby="honest-h">
+  <h2 id="honest-h">数据边界</h2>
+  <p>对话里 Grok 说已生成两份 Markdown 附件（流程模板和检查清单），本站拿不到附件，只能用回复正文里的要点。六阶段、清单条目、「业主可核对 / 需专业判断」的划分都 <b>来源：用户 Grok 对话，未独立核验</b>。</p>
+  <p>本站核验过的只有：GB 50210-2018 自 2018 年 9 月 1 日起实施（住建部公告第 1834 号）；GB 50242-2002 第 4.2.1 条的水压试验要求。其余标准号是对话提到的，未逐条核对。示例房屋、公司和金额全部是本站虚构的。</p>
+</section>
+{{TOOL}}
+<section class="gallery" aria-label="插图">
+  <figure><img data-img="hero" alt="插图：釉面白砖墙面上放着空鼓锤、卷尺和空白清单夹板（AI 生成）" width="960" height="540"><figcaption>插图 A　交付前的墙面（<span class="ai">AI 生成</span>）</figcaption></figure>
+  <figure><img data-img="pressure" alt="插图：墙槽里白色水管上接着一块压力表（AI 生成）" width="960" height="720"><figcaption>插图 B　水管试压（<span class="ai">AI 生成</span>；表盘没有刻度数字，看不出读数，只是示意）</figcaption></figure>
+</section>
+<article class="doc">
+{{BODY}}
+</article>
+</main>
+<footer class="foot"><p>代码 MIT 许可。示例数据为虚构；实际项目以合同、设计文件、当地规定和专业意见为准。<a href="report.md">report.md</a> · <a href="iterations/ROUND_LOG.md">ROUND_LOG</a> · <a href="https://github.com/wulinjun007/chat-25-reno-handover-kit">GitHub</a></p></footer>
+<script src="assets/img-data.js"></script>
+<script>document.querySelectorAll('img[data-img]').forEach(function(i){var s=window.IMG&&window.IMG[i.dataset.img];if(s)i.src=s;});</script>
+<script src="data/project.js"></script>
+<script src="lib/reno-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

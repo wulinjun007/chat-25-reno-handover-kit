@@ -1,0 +1,9 @@
+{
+ "tasks": 6,
+ "gateways": 6,
+ "flows": 19,
+ "importWarnings": 0,
+ "pageErrors": 0,
+ "svgBytes": 38100,
+ "bpmnJs": "18.33.1"
+}

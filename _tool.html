@@ -1,0 +1,34 @@
+<section id="tool" class="tool" aria-labelledby="tool-h">
+  <h2 id="tool-h"><span class="chip" aria-hidden="true">A</span>交付验收台</h2>
+  <p class="hint">用一套虚构住宅从头走一遍：每个阶段分「业主自己能核对」和「要请专业人员判断」两类事项；上一阶段没过，下一阶段锁住，付款也跟着锁。勾选状态存在本机浏览器。</p>
+  <p class="demo-note">示例房屋、公司和金额都是本站虚构的，用来演示流程和复算，不代表真实市场价格。对话里的规则和清单标了「来源：用户 Grok 对话，未独立核验」。</p>
+  <div id="stages" class="stages"></div>
+  <div class="row2">
+    <div class="tile-card" aria-labelledby="pay-h"><h3 id="pay-h"><span class="chip sm" aria-hidden="true">B</span>付款节点（比例为建议值）</h3><div id="pay"></div></div>
+    <div class="tile-card" aria-labelledby="chg-h"><h3 id="chg-h"><span class="chip sm" aria-hidden="true">C</span>变更确认单</h3>
+      <label class="inline">增项上限 <select id="cap"><option value="5" selected>5%（建议值）</option><option value="10">10%（建议值）</option></select></label>
+      <div id="chg-sum"></div>
+      <div class="scroll"><table id="chg"><thead><tr><th>变更内容</th><th>金额（元）</th><th>书面确认</th><th><span class="sr">操作</span></th></tr></thead><tbody></tbody></table></div>
+      <form id="chg-form" class="addrow" onsubmit="return false"><label>内容 <input id="c-text" maxlength="40"></label><label>金额 <input id="c-amt" inputmode="decimal"></label><label class="chk"><input id="c-signed" type="checkbox"> 已签字</label><button type="button" id="c-add">加一条</button></form>
+      <p id="c-msg" class="tiny" role="status"></p>
+    </div>
+  </div>
+  <div class="tile-card" aria-labelledby="q-h"><h3 id="q-h"><span class="chip sm" aria-hidden="true">D</span>三家报价复算</h3>
+    <p class="hint">按五列格式逐行复算「工程量 × 单价」，找出写错的合价、漏掉的项目和偏离较多的单价。示例报价只含部分施工项，不含主材。</p>
+    <div class="scroll"><table id="quotes"></table></div><div id="q-find" class="finds"></div>
+    <label class="inline">签约选 <select id="pick"></select></label>
+  </div>
+  <div class="tile-card" aria-labelledby="p-h"><h3 id="p-h"><span class="chip sm" aria-hidden="true">E</span>水压试验记录判定（塑料给水管）</h3>
+    <p class="hint">依据 GB 50242-2002 第 4.2.1 条（设计未注明时）：试验压力 = 工作压力 × 1.5，且不小于 0.6 MPa；塑料管在试验压力下稳压 1h 压降 ≤ 0.05 MPa，再在 1.15 倍工作压力下稳压 2h 压降 ≤ 0.03 MPa，连接处不渗不漏。设计文件另有要求的以设计为准。</p>
+    <form id="p-form" class="pgrid" onsubmit="return false">
+      <label>工作压力（MPa） <input id="p-work" inputmode="decimal" value="0.4"></label>
+      <label>起始压力 <input id="p-start" inputmode="decimal" value="0.6"></label>
+      <label>1h 后 <input id="p-1h" inputmode="decimal" value="0.57"></label>
+      <label>第二段起始 <input id="p-s2" inputmode="decimal" value="0.46"></label>
+      <label>2h 后 <input id="p-2h" inputmode="decimal" value="0.44"></label>
+      <label class="chk"><input id="p-leak" type="checkbox" checked> 连接处不渗不漏</label>
+    </form>
+    <div id="p-out" class="result" aria-live="polite"></div>
+  </div>
+  <div class="btns"><button type="button" id="b-json">导出项目记录 JSON</button><button type="button" id="b-print">打印交接清单</button><button type="button" id="b-reset" class="b-danger">重置示例</button></div>
+</section>

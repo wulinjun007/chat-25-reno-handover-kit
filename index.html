@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>装修交付验收台 · 阶段闸门、报价复算、变更与试压判定</title>
+<meta name="description" content="用一套虚构住宅走完装修从需求到交接的六个阶段：业主可核对与需专业判断分开，上一阶段不过下一阶段锁住，报价逐行复算，变更累计对照上限，水压试验记录按条文判定。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="wall">
+<a class="skip" href="#tool">跳到验收台</a>
+<header class="top">
+  <div class="top-in">
+    <div class="title-tile">
+      <div class="code">样板墙 No.25 · RENOVATION HANDOVER</div>
+      <h1>装修交付验收台</h1>
+      <p class="lead">把装修拆成六个阶段，每一块砖都得先验过再贴下一块：业主自己能核对的事项和要请专业人员判断的事项分开写，付款跟着验收走。</p>
+    </div>
+    <div class="swatch" aria-hidden="true"><span class="t1">釉白</span><span class="t2">赤陶</span><span class="t3">鼠尾草</span><span class="t4">墨</span></div>
+  </div>
+  <nav class="toc" aria-label="目录"><a href="#tool">验收台</a><a href="#s01">01 方案</a><a href="#s02">02 AI 思维</a><a href="#s03">03 仓库</a><a href="#s04">04 第一性</a><a href="#s06">06 放大</a><a href="#s07">07 风险</a><a href="#s08">08 模型</a><a href="#s09">09 去 AI 味</a><a href="#verify">10 验证</a></nav>
+</header>
+<main>
+<section class="honest" aria-labelledby="honest-h">
+  <h2 id="honest-h">数据边界</h2>
+  <p>对话里 Grok 说已生成两份 Markdown 附件（流程模板和检查清单），本站拿不到附件，只能用回复正文里的要点。六阶段、清单条目、「业主可核对 / 需专业判断」的划分都 <b>来源：用户 Grok 对话，未独立核验</b>。</p>
+  <p>本站核验过的只有：GB 50210-2018 自 2018 年 9 月 1 日起实施（住建部公告第 1834 号）；GB 50242-2002 第 4.2.1 条的水压试验要求。其余标准号是对话提到的，未逐条核对。示例房屋、公司和金额全部是本站虚构的。</p>
+</section>
+<section id="tool" class="tool" aria-labelledby="tool-h">
+  <h2 id="tool-h"><span class="chip" aria-hidden="true">A</span>交付验收台</h2>
+  <p class="hint">用一套虚构住宅从头走一遍：每个阶段分「业主自己能核对」和「要请专业人员判断」两类事项；上一阶段没过，下一阶段锁住，付款也跟着锁。勾选状态存在本机浏览器。</p>
+  <p class="demo-note">示例房屋、公司和金额都是本站虚构的，用来演示流程和复算，不代表真实市场价格。对话里的规则和清单标了「来源：用户 Grok 对话，未独立核验」。</p>
+  <div id="stages" class="stages"></div>
+  <div class="row2">
+    <div class="tile-card" aria-labelledby="pay-h"><h3 id="pay-h"><span class="chip sm" aria-hidden="true">B</span>付款节点（比例为建议值）</h3><div id="pay"></div></div>
+    <div class="tile-card" aria-labelledby="chg-h"><h3 id="chg-h"><span class="chip sm" aria-hidden="true">C</span>变更确认单</h3>
+      <label class="inline">增项上限 <select id="cap"><option value="5" selected>5%（建议值）</option><option value="10">10%（建议值）</option></select></label>
+      <div id="chg-sum"></div>
+      <div class="scroll"><table id="chg"><thead><tr><th>变更内容</th><th>金额（元）</th><th>书面确认</th><th><span class="sr">操作</span></th></tr></thead><tbody></tbody></table></div>
+      <form id="chg-form" class="addrow" onsubmit="return false"><label>内容 <input id="c-text" maxlength="40"></label><label>金额 <input id="c-amt" inputmode="decimal"></label><label class="chk"><input id="c-signed" type="checkbox"> 已签字</label><button type="button" id="c-add">加一条</button></form>
+      <p id="c-msg" class="tiny" role="status"></p>
+    </div>
+  </div>
+  <div class="tile-card" aria-labelledby="q-h"><h3 id="q-h"><span class="chip sm" aria-hidden="true">D</span>三家报价复算</h3>
+    <p class="hint">按五列格式逐行复算「工程量 × 单价」，找出写错的合价、漏掉的项目和偏离较多的单价。示例报价只含部分施工项，不含主材。</p>
+    <div class="scroll"><table id="quotes"></table></div><div id="q-find" class="finds"></div>
+    <label class="inline">签约选 <select id="pick"></select></label>
+  </div>
+  <div class="tile-card" aria-labelledby="p-h"><h3 id="p-h"><span class="chip sm" aria-hidden="true">E</span>水压试验记录判定（塑料给水管）</h3>
+    <p class="hint">依据 GB 50242-2002 第 4.2.1 条（设计未注明时）：试验压力 = 工作压力 × 1.5，且不小于 0.6 MPa；塑料管在试验压力下稳压 1h 压降 ≤ 0.05 MPa，再在 1.15 倍工作压力下稳压 2h 压降 ≤ 0.03 MPa，连接处不渗不漏。设计文件另有要求的以设计为准。</p>
+    <form id="p-form" class="pgrid" onsubmit="return false">
+      <label>工作压力（MPa） <input id="p-work" inputmode="decimal" value="0.4"></label>
+      <label>起始压力 <input id="p-start" inputmode="decimal" value="0.6"></label>
+      <label>1h 后 <input id="p-1h" inputmode="decimal" value="0.57"></label>
+      <label>第二段起始 <input id="p-s2" inputmode="decimal" value="0.46"></label>
+      <label>2h 后 <input id="p-2h" inputmode="decimal" value="0.44"></label>
+      <label class="chk"><input id="p-leak" type="checkbox" checked> 连接处不渗不漏</label>
+    </form>
+    <div id="p-out" class="result" aria-live="polite"></div>
+  </div>
+  <div class="btns"><button type="button" id="b-json">导出项目记录 JSON</button><button type="button" id="b-print">打印交接清单</button><button type="button" id="b-reset" class="b-danger">重置示例</button></div>
+</section>
+
+<section class="gallery" aria-label="插图">
+  <figure><img data-img="hero" alt="插图：釉面白砖墙面上放着空鼓锤、卷尺和空白清单夹板（AI 生成）" width="960" height="540"><figcaption>插图 A　交付前的墙面（<span class="ai">AI 生成</span>）</figcaption></figure>
+  <figure><img data-img="pressure" alt="插图：墙槽里白色水管上接着一块压力表（AI 生成）" width="960" height="720"><figcaption>插图 B　水管试压（<span class="ai">AI 生成</span>；表盘没有刻度数字，看不出读数，只是示意）</figcaption></figure>
+</section>
+<article class="doc">
+<blockquote>
+<p>来源对话：Grok「住宅装修交付验收流程模板模拟」（资产54）。用户要基于公开标准和项目管理方法，设计一套从需求、预算、报价比较、变更确认、进度记录到验收交接的流程模板，用一套虚构住宅做完整模拟，并区分业主可核对事项和需要专业人员判断的事项。Grok 回复说生成了两份 Markdown 附件（流程模板、节点验收与交接检查清单），本站拿不到附件，只用回复正文里的要点。凡是来自对话的规则、清单和数字都是 <strong>来源：用户 Grok 对话，未独立核验</strong>；本站另外虚构了示例公司和报价，专门用来演示复算。</p>
+</blockquote>
+<h2 id="s01">01 方案</h2>
+<h3>专家 4 问</h3>
+<ol>
+<li><strong>业主最怕的是什么？</strong> 不是不懂工艺，而是「过了这一步就回不去」：水电封槽、防水贴砖之后再发现问题，返工成本成倍增加。所以流程的核心是闸门：上一阶段没验过，下一阶段不开工，钱也不付。</li>
+<li><strong>哪些事业主自己能判断？</strong> 对话列了：看压力表读数、相位仪测插座、闭水后下楼看、空鼓锤敲砖、通水通电、资料齐不齐。这些有明确的「看到什么算过」。绝缘电阻精确测量、防水涂层厚度、空气质量、结构安全，需要仪器和资质，业主只负责「拿到专业人员签字的记录」。</li>
+<li><strong>数字从哪来，能不能信？</strong> 对话说依据 GB 50210-2018、GB 50300、GB 50327 等。本站核验了两条：GB 50210-2018 自 2018 年 9 月 1 日起实施（住建部公告第 1834 号，原 GB 50210-2001 同时废止）；GB 50242-2002 第 4.2.1 条给出了给水管道水压试验的具体数值（对话没提这个标准号，但「看压力表读数」要靠它才能判断）。其余标准号未逐条核对。</li>
+<li><strong>报价比较为什么容易被骗？</strong> 最便宜的那家往往是漏了项，或者合价写错。五列格式（项目 / 单位 / 工程量 / 单价 / 合价）让每一行都能复算。本站的示例里，最便宜的「示例公司乙」恰好漏了卫生间防水和成品保护，还有一行合价少写了 900 元。</li>
+</ol>
+<h3>重写后的需求（①–⑤）</h3>
+<p>① <strong>用户和触发点</strong>：第一次装修的业主，特别是老房翻新；触发点是签合同前比价、以及每次施工方说「可以封槽了」「可以贴砖了」的时候。（推断）</p>
+<p>② <strong>MVP</strong>：本站验收台。A 六阶段闸门：每阶段分「业主可核对 / 需专业判断」，全部完成才算通过，后一阶段才解锁；B 付款节点绑定阶段；C 变更确认单：只累计已书面确认的，未签字的单独提醒，对照增项上限；D 三家报价逐行复算，标出漏项、合价错误、单价偏离；E 水压试验记录判定（按 GB 50242-2002 第 4.2.1 条）；导出 JSON、打印清单。</p>
+<p>③ <strong>定价阶梯（建议值）</strong>：网页免费；¥19.9 可打印的节点签字单 + 报价比较 Excel 模板；¥199 一次远程报价复核（你提供报价单，逐行复算并列漏项）。都是建议值，未验证。</p>
+<p>④ <strong>7 天验证</strong>：D1 找 3 位正在比价的业主；D2–D3 用报价复算帮他们各看一份报价，记录找出几处问题；D4 回访是否拿这些问题去和施工方谈了；D5 请 1 位在施工中的业主用闸门清单走一个节点；D6 记录哪条清单看不懂；D7 改清单措辞。阈值（建议值）：3 份报价里至少 2 份能找出具体问题，再做付费版。</p>
+<p>⑤ <strong>标题、展示结构、风险</strong>：标题「装修交付验收台」；首屏先写清数据边界，然后是 6 块「瓷砖」形式的阶段卡；最大风险是业主把勾选当成质量保证，所以需专业判断的项写明「勾选 = 已拿到专业人员签字记录」。</p>
+<p><strong>对话数字复算</strong>：对话的虚构案例是 90㎡、预算约 16.5 万元，折合 165000 ÷ 90 ≈ 1833 元/㎡；对话建议合同锁定增项上限 5%–10%，按 16.5 万计算就是 8250–16500 元。本站示例报价只含部分施工项、不含主材，所以示例合同价（约 4–5.6 万）远低于 16.5 万，这是示例口径不同，不是算错。</p>
+<h2 id="s02">02 年薪四档的 AI 思维（推断）</h2>
+<table>
+<thead>
+<tr>
+<th>档位</th>
+<th>怎么用 AI 做这件事</th>
+<th>评估闭环</th>
+<th>对抗检查</th>
+<th>目标函数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30–80w</td>
+<td>让 AI 写一份装修验收清单</td>
+<td>读着全面</td>
+<td>无</td>
+<td>条目数</td>
+</tr>
+<tr>
+<td>100–300w</td>
+<td>清单按阶段拆开，标注依据的标准条文</td>
+<td>抽查条文能否在原文找到</td>
+<td>问「这一条业主怎么判断过没过」</td>
+<td>可执行条目占比</td>
+</tr>
+<tr>
+<td>500w–千万</td>
+<td>把闸门、复算、上限写成规则引擎；数字只从条文和合同来</td>
+<td>真实项目里有多少问题在闸门前被拦下</td>
+<td>专找「最便宜那家」的漏项和错算，专找未签字变更</td>
+<td>返工次数和额外费用最小</td>
+</tr>
+<tr>
+<td>上亿</td>
+<td>业主、施工方、监理共用一套带签字和照片的节点记录，形成可追溯的交付资产</td>
+<td>用保修期内的报修数据回校清单</td>
+<td>伪造签字、补拍照片、事后改记录都是攻击面</td>
+<td>交付质量的可证明程度</td>
+</tr>
+</tbody>
+</table>
+<p>全部是推断。</p>
+<h2 id="s03">03 GitHub 仓库调研</h2>
+<p>查询时间 2026-12-17（上海时间），每个仓库都读了默认分支最新提交和许可证字段，GitHub 调用包在 flock -w 90 /tmp/sidebiz-github.lock 内串行、间隔 ≥ 1.1 秒。★ 为查询时的数字。「NOASSERTION」表示 GitHub 没识别出许可证类型，需要读仓库里的原文。评分：适配 40 / 协同 30 / 追踪恢复 20 / 维护许可 10，为编者判断。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>仓库</th>
+<th>★</th>
+<th>许可</th>
+<th>最新提交</th>
+<th>适配</th>
+<th>协同</th>
+<th>追踪</th>
+<th>维护</th>
+<th>总分</th>
+<th>状态</th>
+<th>可借机制</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://github.com/pdfme/pdfme">pdfme/pdfme</a></td>
+<td>5,199</td>
+<td>MIT</td>
+<td>272f7dc 2026-12-16</td>
+<td>32</td>
+<td>26</td>
+<td>14</td>
+<td>10</td>
+<td><strong>82</strong></td>
+<td>实测通过</td>
+<td>用模板 + 数据生成 PDF，可做节点签字单</td>
+<td>t3：生成 6 页「节点验收签字单」</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://github.com/bpmn-io/bpmn-js">bpmn-io/bpmn-js</a></td>
+<td>9,796</td>
+<td>GitHub 未识别（NOASSERTION），读仓库 LICENSE 原文</td>
+<td>6d7cdea 2026-12-16</td>
+<td>30</td>
+<td>24</td>
+<td>16</td>
+<td>7</td>
+<td><strong>77</strong></td>
+<td>实测通过</td>
+<td>在网页里查看 / 编辑 BPMN 流程图</td>
+<td>t3：6 任务 6 网关 19 连线，导入 0 警告</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://github.com/docusealco/docuseal">docusealco/docuseal</a></td>
+<td>19,354</td>
+<td>AGPL-3.0</td>
+<td>d1e84d6 2026-12-14</td>
+<td>32</td>
+<td>22</td>
+<td>14</td>
+<td>6</td>
+<td><strong>74</strong></td>
+<td>实测受限</td>
+<td>开源电子签字，签完生成审计记录</td>
+<td>服务端应用，需要部署数据库等，未在本机运行</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://github.com/OpenSignLabs/OpenSign">OpenSignLabs/OpenSign</a></td>
+<td>7,445</td>
+<td>GitHub 未识别（NOASSERTION），读仓库 LICENSE 原文</td>
+<td>4fc3113 2026-12-14</td>
+<td>30</td>
+<td>22</td>
+<td>14</td>
+<td>5</td>
+<td><strong>71</strong></td>
+<td>源码或文档可见</td>
+<td>开源电子签字</td>
+<td>同上，备选</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://github.com/opf/openproject">opf/openproject</a></td>
+<td>18,384</td>
+<td>GPL-3.0</td>
+<td>29266a8 2026-12-17</td>
+<td>26</td>
+<td>22</td>
+<td>16</td>
+<td>7</td>
+<td><strong>71</strong></td>
+<td>源码或文档可见</td>
+<td>项目管理：工作包、甘特图、里程碑</td>
+<td>多人协作版的进度记录</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="https://github.com/kanboard/kanboard">kanboard/kanboard</a></td>
+<td>10,017</td>
+<td>MIT</td>
+<td>74d0b12 2026-12-16</td>
+<td>22</td>
+<td>22</td>
+<td>14</td>
+<td>10</td>
+<td><strong>68</strong></td>
+<td>源码或文档可见</td>
+<td>极简看板</td>
+<td>小项目进度足够</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="https://github.com/makeplane/plane">makeplane/plane</a></td>
+<td>64,337</td>
+<td>AGPL-3.0</td>
+<td>b161884 2026-12-16</td>
+<td>22</td>
+<td>22</td>
+<td>14</td>
+<td>6</td>
+<td><strong>64</strong></td>
+<td>源码或文档可见</td>
+<td>项目 / 任务管理</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="https://github.com/appsmithorg/appsmith">appsmithorg/appsmith</a></td>
+<td>41,384</td>
+<td>Apache-2.0</td>
+<td>d535b1e 2026-12-16</td>
+<td>20</td>
+<td>22</td>
+<td>12</td>
+<td>9</td>
+<td><strong>63</strong></td>
+<td>源码或文档可见</td>
+<td>低代码内部工具</td>
+<td>快速做表单 + 表格</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="https://github.com/Leantime/leantime">Leantime/leantime</a></td>
+<td>12,235</td>
+<td>AGPL-3.0</td>
+<td>fdd6337 2026-12-13</td>
+<td>20</td>
+<td>22</td>
+<td>14</td>
+<td>6</td>
+<td><strong>62</strong></td>
+<td>源码或文档可见</td>
+<td>面向非专业人员的项目管理</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="https://github.com/nocodb/nocodb">nocodb/nocodb</a></td>
+<td>65,749</td>
+<td>GitHub 未识别（NOASSERTION），读仓库 LICENSE 原文</td>
+<td>df0c0d0 2026-12-16</td>
+<td>22</td>
+<td>22</td>
+<td>12</td>
+<td>5</td>
+<td><strong>61</strong></td>
+<td>源码或文档可见</td>
+<td>把数据库当表格用</td>
+<td>报价清单协作</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="https://github.com/frappe/erpnext">frappe/erpnext</a></td>
+<td>42,229</td>
+<td>GPL-3.0</td>
+<td>83769c0 2026-12-17</td>
+<td>18</td>
+<td>22</td>
+<td>14</td>
+<td>7</td>
+<td><strong>61</strong></td>
+<td>源码或文档可见</td>
+<td>ERP（含项目、采购）</td>
+<td>装修公司侧</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="https://github.com/odoo/odoo">odoo/odoo</a></td>
+<td>56,539</td>
+<td>GitHub 未识别（NOASSERTION），读仓库 LICENSE 原文</td>
+<td>e908dd0 2026-12-17</td>
+<td>16</td>
+<td>22</td>
+<td>14</td>
+<td>6</td>
+<td><strong>58</strong></td>
+<td>源码或文档可见</td>
+<td>ERP（含项目、报价）</td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="https://github.com/Dolibarr/dolibarr">Dolibarr/dolibarr</a></td>
+<td>7,983</td>
+<td>GPL-3.0</td>
+<td>a2d15eb 2026-12-16</td>
+<td>18</td>
+<td>20</td>
+<td>12</td>
+<td>7</td>
+<td><strong>57</strong></td>
+<td>源码或文档可见</td>
+<td>中小企业 ERP / 报价单</td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="https://github.com/wekan/wekan">wekan/wekan</a></td>
+<td>21,189</td>
+<td>MIT</td>
+<td>cd61d22 2026-12-17</td>
+<td>16</td>
+<td>20</td>
+<td>12</td>
+<td>9</td>
+<td><strong>57</strong></td>
+<td>源码或文档可见</td>
+<td>看板</td>
+<td></td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="https://github.com/IfcOpenShell/IfcOpenShell">IfcOpenShell/IfcOpenShell</a></td>
+<td>3,074</td>
+<td>LGPL-3.0</td>
+<td>90427e1 2026-12-16</td>
+<td>18</td>
+<td>18</td>
+<td>12</td>
+<td>8</td>
+<td><strong>56</strong></td>
+<td>源码或文档可见</td>
+<td>BIM（IFC）读写</td>
+<td>户型与工程量的结构化来源</td>
+</tr>
+<tr>
+<td>16</td>
+<td><a href="https://github.com/jgraph/drawio">jgraph/drawio</a></td>
+<td>9,930</td>
+<td>Apache-2.0</td>
+<td>2b09b3e 2026-12-14</td>
+<td>16</td>
+<td>18</td>
+<td>10</td>
+<td>9</td>
+<td><strong>53</strong></td>
+<td>源码或文档可见</td>
+<td>画流程图 / 平面示意</td>
+<td></td>
+</tr>
+<tr>
+<td>17</td>
+<td><a href="https://github.com/mattermost-community/focalboard">mattermost-community/focalboard</a></td>
+<td>26,591</td>
+<td>GitHub 未识别（NOASSERTION），读仓库 LICENSE 原文</td>
+<td>a84bbb6 2025-06-11</td>
+<td>14</td>
+<td>20</td>
+<td>12</td>
+<td>3</td>
+<td><strong>49</strong></td>
+<td>源码或文档可见</td>
+<td>看板</td>
+<td>最近提交 2025-06</td>
+</tr>
+<tr>
+<td>18</td>
+<td><a href="https://github.com/ThatOpen/engine_web-ifc">ThatOpen/engine_web-ifc</a></td>
+<td>1,126</td>
+<td>MPL-2.0</td>
+<td>5972c46 2026-12-16</td>
+<td>14</td>
+<td>16</td>
+<td>10</td>
+<td>8</td>
+<td><strong>48</strong></td>
+<td>源码或文档可见</td>
+<td>浏览器里解析 IFC</td>
+<td></td>
+</tr>
+<tr>
+<td>19</td>
+<td><a href="https://github.com/xeokit/xeokit-sdk">xeokit/xeokit-sdk</a></td>
+<td>972</td>
+<td>AGPL-3.0</td>
+<td>677a511 2026-12-16</td>
+<td>14</td>
+<td>16</td>
+<td>10</td>
+<td>5</td>
+<td><strong>45</strong></td>
+<td>源码或文档可见</td>
+<td>网页 BIM 查看器</td>
+<td>AGPL</td>
+</tr>
+</tbody>
+</table>
+<p>每仓一张中文 SVG：<a href="media/repos/01.svg">01</a>、<a href="media/repos/02.svg">02</a>、<a href="media/repos/03.svg">03</a>、<a href="media/repos/04.svg">04</a>、<a href="media/repos/05.svg">05</a>、<a href="media/repos/06.svg">06</a>、<a href="media/repos/07.svg">07</a>、<a href="media/repos/08.svg">08</a>、<a href="media/repos/09.svg">09</a>、<a href="media/repos/10.svg">10</a>、<a href="media/repos/11.svg">11</a>、<a href="media/repos/12.svg">12</a>、<a href="media/repos/13.svg">13</a>、<a href="media/repos/14.svg">14</a>、<a href="media/repos/15.svg">15</a>、<a href="media/repos/16.svg">16</a>、<a href="media/repos/17.svg">17</a>、<a href="media/repos/18.svg">18</a>、<a href="media/repos/19.svg">19</a></p>
+<p><figure class="fig"><img alt="三分支图：正常、超时、人工退回" src="media/branches.svg" width="680" height="470" loading="lazy"><figcaption>一个验收节点的三条分支（SVG 示意图）</figcaption></figure></p>
+<figure class="fig"><img alt="bpmn-js 导出的 6 阶段闸门流程图" src="media/stage-gate-bpmn.svg" width="1600" height="200" loading="lazy"><figcaption>t3：bpmn-js 导出的流程图（不通过退回本阶段）</figcaption></figure><details class="rcards"><summary>展开 19 张仓库评分卡（SVG）</summary><div class="rgrid"><figure><img src="media/repos/01.svg" alt="pdfme/pdfme 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/02.svg" alt="bpmn-io/bpmn-js 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/03.svg" alt="docusealco/docuseal 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/04.svg" alt="OpenSignLabs/OpenSign 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/05.svg" alt="opf/openproject 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/06.svg" alt="kanboard/kanboard 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/07.svg" alt="makeplane/plane 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/08.svg" alt="appsmithorg/appsmith 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/09.svg" alt="Leantime/leantime 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/10.svg" alt="nocodb/nocodb 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/11.svg" alt="frappe/erpnext 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/12.svg" alt="odoo/odoo 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/13.svg" alt="Dolibarr/dolibarr 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/14.svg" alt="wekan/wekan 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/15.svg" alt="IfcOpenShell/IfcOpenShell 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/16.svg" alt="jgraph/drawio 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/17.svg" alt="mattermost-community/focalboard 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/18.svg" alt="ThatOpen/engine_web-ifc 评分卡" width="560" height="260" loading="lazy"></figure><figure><img src="media/repos/19.svg" alt="xeokit/xeokit-sdk 评分卡" width="560" height="260" loading="lazy"></figure></div></details><h3>Top 3 实测</h3>
+<ol>
+<li><strong>pdfme/pdfme — 实测通过</strong>。命令：cd trials/t3 &amp;&amp; npm i @pdfme/generator @pdfme/common @pdfme/schemas &amp;&amp; CJK_FONT=&lt;一个中文 OTF/TTF 字体&gt; node t3_pdfme.mjs。用本站 6 个阶段生成「节点验收签字单」：6 页、110260 字节，pdfme 6.2.8。第一次用系统自带的 .ttc 字体集合报错，改成从中取出思源黑体简体单个字体（NotoSansCJKsc-Regular.otf）后成功。</li>
+<li><strong>bpmn-io/bpmn-js — 实测通过</strong>。命令：cd trials/t3 &amp;&amp; npm i bpmn-js playwright-core &amp;&amp; node t3_bpmn.mjs。把 6 阶段闸门写成 BPMN 2.0（每阶段后接「验收通过？」网关，不通过退回本阶段），在 Chromium 里导入：6 个任务、6 个网关、19 条连线，导入警告 0 个、脚本错误 0 个，bpmn-js 18.33.1。导出的图见下方。</li>
+<li><strong>docusealco/docuseal — 实测受限</strong>。原因：它是要部署的服务端应用（官方 README 给的是 Docker 方式），本站不在这台机器上部署和对外暴露服务。可复制命令（在你自己的电脑上）：docker run --name docuseal -p 3000:3000 -v.:/data docuseal/docuseal（README 原文写法），然后打开 http://localhost:3000 。许可 AGPL-3.0。</li>
+</ol>
+<h3>最值得移植的机制</h3>
+<p><strong>DocuSeal / OpenSign 的「签字即锁定」</strong>：一份文件签完后生成带时间戳的审计记录，之后不能悄悄改。装修验收最大的扯皮点就是「当时到底验没验、谁签的」。本站目前只在本机勾选；下一步应让每个节点导出一份带时间、照片清单和签字栏的 PDF（t3 已用 pdfme 生成了 6 页签字单），双方签完各留一份。</p>
+<p>其次是 <strong>bpmn-js 的流程图</strong>：t3 把 6 阶段闸门写成 BPMN，导入 0 警告；它能把「不通过退回本阶段」画清楚，适合放进合同附件。</p>
+<h2 id="s04">04 第一性原理 7 问</h2>
+<ol>
+<li><strong>验收到底在验什么？</strong> 验「看不见以后就改不了」的东西：管线、防水、基层。</li>
+<li><strong>为什么要分阶段？</strong> 因为每道工序会盖住上一道，盖住之前是最后一次低成本检查的机会。</li>
+<li><strong>业主的能力边界在哪？</strong> 能看、能敲、能试、能对资料；不能做需要仪器和资质的定量检测。</li>
+<li><strong>钱和验收为什么要绑？</strong> 付款是业主唯一的约束手段，先付清就没有谈判筹码。</li>
+<li><strong>变更为什么要书面？</strong> 口头变更最后都会变成「增项」账单，且没有上限。</li>
+<li><strong>报价比较比什么？</strong> 比同一张项目清单下的单价和工程量，不是比总价。</li>
+<li><strong>什么证据最可靠？</strong> 带日期的照片、压力表读数记录、双方签字的节点单。</li>
+</ol>
+<p><strong>结论行动</strong>：签约前用报价复算把三家报价对齐到同一张清单；合同写明付款节点和增项上限；水电封槽前按试压判定器核对读数并拍照；防水贴砖前做闭水并下楼看；每个节点签字后再付款。需专业判断的事项，请有资质的人出具记录。</p>
+<h2 id="s05">05 网站与工具</h2>
+<ul>
+<li>交互工具：本页「交付验收台」（A 阶段闸门 / B 付款 / C 变更 / D 报价复算 / E 试压判定），代码在 lib/reno-core.js 和 app.js，零依赖，状态存 localStorage，可导出 JSON、可打印。</li>
+<li>示例数据：data/project.js，房屋、公司、金额全部为虚构。</li>
+<li>流程图：media/stage-gate-bpmn.svg（bpmn-js 导出），BPMN 源文件 samples/stage-gate.bpmn。</li>
+<li>来源存档：samples/src-gb50210.md（住建部公告）、samples/src-gb50242-4.2.md（GB 50242-2002 第 4.2 节）。</li>
+<li>插图：2 张由图像生成工具生成，标了「AI 生成」。</li>
+<li>视觉风格：「瓷砖样板墙·釉面拼贴」，已登记在 STYLES_CLAIMED.md。</li>
+</ul>
+<h2 id="s06">06 100 倍放大（只分析，不改代码）</h2>
+<table>
+<thead>
+<tr>
+<th>放大的东西</th>
+<th>1× 现在</th>
+<th>100× 时会出什么问题</th>
+<th>该怎么准备</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>项目数</td>
+<td>1 个示例</td>
+<td>每户项目清单不同</td>
+<td>清单模板化，按户型和翻新程度组合</td>
+</tr>
+<tr>
+<td>参与方</td>
+<td>业主一人</td>
+<td>施工方、监理要共同签字</td>
+<td>节点单 PDF + 签字审计（DocuSeal 机制）</td>
+</tr>
+<tr>
+<td>证据</td>
+<td>勾选</td>
+<td>需要照片、视频、读数</td>
+<td>每条清单挂附件，带拍摄时间</td>
+</tr>
+<tr>
+<td>标准</td>
+<td>2 条已核验</td>
+<td>各地规定不同、标准更新</td>
+<td>每条规则带标准号、条款号、版本和核验日期</td>
+</tr>
+<tr>
+<td>报价</td>
+<td>3 家 × 9 项</td>
+<td>上百项、主材辅材混杂</td>
+<td>统一项目编码，导入 Excel</td>
+</tr>
+<tr>
+<td>争议</td>
+<td>无</td>
+<td>交付后报修扯皮</td>
+<td>节点记录不可改，保修期提醒</td>
+</tr>
+<tr>
+<td>数据安全</td>
+<td>本机</td>
+<td>住址、合同金额是隐私</td>
+<td>默认本机存储，导出前提示打码</td>
+</tr>
+<tr>
+<td>商业化</td>
+<td>无</td>
+<td>与施工方合作会损害中立</td>
+<td>不接施工方推广</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s07">07 20 项风险（对照 HMI 主线）</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>风险</th>
+<th>对 HMI 主线的影响</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>附件拿不到，模板细节缺失</td>
+<td>内容不完整</td>
+<td>首屏写明，只用正文要点</td>
+</tr>
+<tr>
+<td>2</td>
+<td>标准号未逐条核对</td>
+<td>专业度</td>
+<td>只把核验过的两条写成判定规则</td>
+</tr>
+<tr>
+<td>3</td>
+<td>勾选被当成质量保证</td>
+<td>责任</td>
+<td>需专业判断项写明「勾选 = 拿到签字记录」</td>
+</tr>
+<tr>
+<td>4</td>
+<td>示例金额被当市场价</td>
+<td>误导</td>
+<td>写明虚构、不含主材</td>
+</tr>
+<tr>
+<td>5</td>
+<td>各地规定不同</td>
+<td>误用</td>
+<td>提示以合同和当地规定为准</td>
+</tr>
+<tr>
+<td>6</td>
+<td>闭水时长等未核验数字</td>
+<td>误导</td>
+<td>只写「按合同 / 当地规定」，不给数字</td>
+</tr>
+<tr>
+<td>7</td>
+<td>住址等隐私</td>
+<td>隐私</td>
+<td>本机存储，示例不用真实地址</td>
+</tr>
+<tr>
+<td>8</td>
+<td>占用作品集时间</td>
+<td>主线偏航</td>
+<td>限 7 天验证</td>
+</tr>
+<tr>
+<td>9</td>
+<td>和 HMI 无关</td>
+<td>资产价值</td>
+<td>闸门 + 状态锁的交互可类比座舱里的「条件不满足时功能置灰并说明原因」（推断）</td>
+</tr>
+<tr>
+<td>10</td>
+<td>插图细节不准</td>
+<td>专业度</td>
+<td>图注写明表盘无刻度</td>
+</tr>
+<tr>
+<td>11</td>
+<td>打印样式差</td>
+<td>用不上</td>
+<td>加了打印样式，隐藏无关部分</td>
+</tr>
+<tr>
+<td>12</td>
+<td>报价表在手机上太宽</td>
+<td>可用性</td>
+<td>表格在自己的框内横向滚动</td>
+</tr>
+<tr>
+<td>13</td>
+<td>变更金额输入错误</td>
+<td>误判</td>
+<td>金额必须是数字</td>
+</tr>
+<tr>
+<td>14</td>
+<td>取消勾选导致后续状态混乱</td>
+<td>误判</td>
+<td>后续勾选保留但被锁、不计通过</td>
+</tr>
+<tr>
+<td>15</td>
+<td>付款比例被当成行业标准</td>
+<td>误导</td>
+<td>标建议值</td>
+</tr>
+<tr>
+<td>16</td>
+<td>单价离群阈值拍脑袋</td>
+<td>误判</td>
+<td>标建议值，只作提示</td>
+</tr>
+<tr>
+<td>17</td>
+<td>签字 PDF 没有法律效力说明</td>
+<td>误解</td>
+<td>说明只是记录模板</td>
+</tr>
+<tr>
+<td>18</td>
+<td>与装修公司产生利益关系</td>
+<td>中立性</td>
+<td>不接推广</td>
+</tr>
+<tr>
+<td>19</td>
+<td>规范更新后规则过时</td>
+<td>误判</td>
+<td>规则带标准号和核验日期</td>
+</tr>
+<tr>
+<td>20</td>
+<td>被误认为转行做装修</td>
+<td>求职形象</td>
+<td>作品集只讲「闸门式流程设计 + 状态可视化」</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s08">08 心智模型</h2>
+<ol>
+<li><strong>阶段闸门</strong>：不过关不进下一步。</li>
+<li><strong>不可逆点</strong>：封槽、贴砖之前是最后的低成本检查点。</li>
+<li><strong>可观测性</strong>：只验能看到、能测到的东西。</li>
+<li><strong>能力圈</strong>：业主做业主能判断的，其余交给专业人员。</li>
+<li><strong>激励对齐</strong>：付款绑定验收。</li>
+<li><strong>预算缓冲</strong>：不可预见费。</li>
+<li><strong>范围蔓延</strong>：变更累积要有上限。</li>
+<li><strong>书面化</strong>：口头约定等于没有。</li>
+<li><strong>同口径比较</strong>：同一清单下比单价。</li>
+<li><strong>锚定效应</strong>：最低总价会锚定判断，先补齐漏项。</li>
+<li><strong>证据链</strong>：日期 + 照片 + 签字。</li>
+<li><strong>检查清单</strong>：降低遗漏而非提升技巧。</li>
+<li><strong>前置失败</strong>：在便宜的阶段暴露问题。</li>
+<li><strong>委托代理</strong>：施工方信息优势大于业主。</li>
+<li><strong>默认保守</strong>：读数不达标就不封槽。</li>
+<li><strong>复算</strong>：每个数字都自己算一遍。</li>
+<li><strong>可逆性</strong>：本机记录随时可导出。</li>
+<li><strong>最小必要工具</strong>：空鼓锤、相位仪、卷尺、手机。</li>
+<li><strong>长尾风险</strong>：结构改动概率低、后果大，必须专业评估。</li>
+<li><strong>复盘</strong>：保修期报修回校清单。</li>
+</ol>
+<p>额外模型：<strong>状态机 + 置灰说明</strong>——阶段卡的「锁住：上一阶段未过」就是一个显式状态机。座舱里「车速 &gt; 0 时某功能不可用」的提示设计是同一思路（推断），可以写进 HMI 作品集。</p>
+<h2 id="s09">09 5 轮去 AI 味</h2>
+<p>每轮修的都是做的过程中实际发现的问题，详见 <a href="iterations/ROUND_LOG.md">iterations/ROUND_LOG.md</a>。</p>
+<ul>
+<li>R1：鼠尾草绿底上的白色小字（「业主可核对」标签、色卡）对比度不够</li>
+<li>R2：三家示例报价的「报价写的合计」是随手填的，和逐行复算差了 1 万元左右，演示的「合计对不上」变成了数据自身的错误</li>
+<li>R3：质保金绑在「竣工验收」阶段，竣工一通过就显示「可付」，等于把质保金当成竣工款提前付掉</li>
+<li>R4：清单第 4 阶段写着「按下方试压记录判定器核对」，这句话被原样印进了 pdfme 生成的纸质签字单，纸上没有「下方」</li>
+<li>R5：bpmn-js 流程图里只有最后一个网关标了「是」，前 5 个网关通往下一阶段的线没有标签，看图分不清哪条是通过、哪条是退回</li>
+</ul>
+<h2 id="verify">10 验证</h2>
+<table>
+<thead>
+<tr>
+<th>检查</th>
+<th>结果</th>
+<th>记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>t1 核心单元 + 页面端到端（本地 Chromium）</td>
+<td>36/36</td>
+<td>trials/t1_result.json</td>
+</tr>
+<tr>
+<td>t3 Top 3 实测</td>
+<td>pdfme 实测通过 / bpmn-js 实测通过 / DocuSeal 实测受限</td>
+<td>trials/t3_pdfme_result.json、trials/t3_bpmn_result.json</td>
+</tr>
+<tr>
+<td>t5 页面检查（本地）：axe WCAG 2.1 AA 违规 0；390px 横向溢出 无（390）；脚本错误 0；对外请求 0</td>
+<td>通过</td>
+<td>trials/t5_result.json</td>
+</tr>
+</tbody>
+</table>
+<h2>需要你本人确认</h2>
+<ul>
+<li>对话里的两份附件本站拿不到；如果你还有，可以发给总控补充模板细节。</li>
+<li>对话提到的 GB 50300、GB 50327 等标准号本站没有逐条核对，正式使用前请核对现行版本。</li>
+<li>实际装修请以合同、设计文件、当地规定和专业人员意见为准。</li>
+</ul>
+</article>
+</main>
+<footer class="foot"><p>代码 MIT 许可。示例数据为虚构；实际项目以合同、设计文件、当地规定和专业意见为准。<a href="report.md">report.md</a> · <a href="iterations/ROUND_LOG.md">ROUND_LOG</a> · <a href="https://github.com/wulinjun007/chat-25-reno-handover-kit">GitHub</a></p></footer>
+<script src="assets/img-data.js"></script>
+<script>document.querySelectorAll('img[data-img]').forEach(function(i){var s=window.IMG&&window.IMG[i.dataset.img];if(s)i.src=s;});</script>
+<script src="data/project.js"></script>
+<script src="lib/reno-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
