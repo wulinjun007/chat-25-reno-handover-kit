@@ -1,0 +1,192 @@
+{
+  "at": "2026-12-17T10:32:09.837Z",
+  "base": "https://wulinjun007.github.io/chat-25-reno-handover-kit/",
+  "passed": 36,
+  "total": 36,
+  "results": [
+    {
+      "name": "试验压力：0.3 MPa → 0.6（下限）",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "试验压力：0.5 MPa → 0.75（1.5 倍）",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "试验压力：非正数返回 null",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "合格记录判为通过",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "1h 压降 0.06 判不合格",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "2h 压降 0.04 判不合格",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "起始压力不足判不合格",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "没确认不渗不漏判不合格",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "三家报价复算合计：50370 / 42765 / 56455",
+      "pass": true,
+      "info": [
+        50370,
+        42765,
+        56455
+      ]
+    },
+    {
+      "name": "乙漏项：卫生间防水、成品保护",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "乙电路改造合价写错（9000 vs 9900）被找出",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "乙报价合计比复算少 900",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "丙水路单价 150 被标为偏离",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "甲没有问题",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "变更：已签 2060 元（4.09%），含未签 9.65%，超 5% 上限",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "变更：上限 10% 时为「接近」",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "初始只有第 1 阶段可操作，其余锁住",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "全勾后 6 个阶段都通过",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "第 2 阶段缺一项时，后面全部不通过",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "付款比例合计 100%，金额合计等于合同价",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "全部通过后质保金仍不可付（要等保修期满）",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "每条清单都有来源标注",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "渲染 6 个阶段，第 2 阶段起锁住",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "第 1 阶段勾完后通过，第 2 阶段解锁",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "报价表显示 2 处漏项",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "付款表全部是「等验收」",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "第 3 阶段通过后开工款变为可付",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "变更汇总提示超过 5% 上限",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "上限改 10% 后提示接近上限",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "第 3 条变更签字后未签字提示消失",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "新增变更后 4 条",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "试压判定：改 1h 读数后显示不符合",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "改选丙后付款基数变为 56,455",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "刷新后勾选、变更、所选报价都保留",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "导出 JSON 含 6 个阶段和付款计划",
+      "pass": true,
+      "info": null
+    },
+    {
+      "name": "页面脚本无错误",
+      "pass": true,
+      "info": []
+    }
+  ]
+}
